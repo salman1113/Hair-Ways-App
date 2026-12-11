@@ -20,6 +20,15 @@ export const shop = {
   payments: 'Cash, UPI and tap-to-pay',
 }
 
+// Customer rating. Update these numbers from Google / Justdial now and then.
+export const reviews = {
+  rating: 3.9,
+  count: '45+',
+  sources: 'Google & Justdial',
+  // Opens the shop on Google Maps, where people can read and write reviews
+  googleLink: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Hair Ways Gents Beauty Parlour, Nadapuram')}`,
+}
+
 export const yearsOpen = () => new Date().getFullYear() - shop.since
 
 export const whatsappLink = (text = 'Hi Hair Ways, I would like to book an appointment.') =>

@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Phone, MapPin, Clock } from 'lucide-react'
-import { shop, callLink, serviceGroups, gallery, features, images, todayHours } from '../siteData'
+import { shop, callLink, serviceGroups, gallery, features, images, todayHours, reviews } from '../siteData'
 import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
+import Reviews, { Stars } from '../components/Reviews'
 import usePageTitle from '../usePageTitle'
 
 const ticker = ['Haircuts', 'Low Fades', 'Wolf Cuts', 'Beard Styling', 'Hair Colour', 'Rebonding', 'Hair Spa', 'Facials', 'Groom Makeup']
@@ -34,10 +35,16 @@ export default function Home() {
                 <Link to="/contact" className="btn-dark">Book a visit <ArrowRight size={16} /></Link>
                 <a href={callLink} className="btn-outline"><Phone size={16} /> {shop.phoneDisplay}</a>
               </div>
-              <p className="mt-10 flex items-center gap-2 text-sm text-muted">
-                <Clock size={15} className="text-brass" />
-                Today, {today.day}: <span className="text-ink font-semibold">{today.time}</span>
-              </p>
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+                <p className="flex items-center gap-2 text-sm text-muted">
+                  <Clock size={15} className="text-brass" />
+                  Today, {today.day}: <span className="text-ink font-semibold">{today.time}</span>
+                </p>
+                <a href={reviews.googleLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-muted hover:text-ink transition-colors">
+                  <Stars rating={reviews.rating} size={14} />
+                  <span><span className="text-ink font-semibold">{reviews.rating.toFixed(1)}</span> · {reviews.count} reviews</span>
+                </a>
+              </div>
             </Reveal>
           </div>
 
@@ -168,6 +175,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Reviews />
 
       <CtaBand />
     </>
