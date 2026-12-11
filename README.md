@@ -1,6 +1,6 @@
 # Hair Ways — Website
 
-The website for **Hair Ways**, a men's grooming salon in Perambra, Calicut ([hairways.in](https://www.hairways.in)).
+The website for **Hair Ways**, a men's grooming salon in Nadapuram, Kozhikode ([hairways.in](https://www.hairways.in)).
 
 A static multi-page website: no backend, no database, no login. Customers book by phone or WhatsApp
 (the booking form on the Contact page opens WhatsApp with their details filled in).

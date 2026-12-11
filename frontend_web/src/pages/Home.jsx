@@ -19,7 +19,7 @@ export default function Home() {
         <div className="container-x relative grid lg:grid-cols-12 gap-12 pt-12 md:pt-20 pb-16 lg:pb-24 items-center">
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="eyebrow mb-8 flex items-center gap-2"><MapPin size={13} /> Men’s salon · {shop.address}</p>
+              <p className="eyebrow mb-8 flex items-center gap-2"><MapPin size={13} /> Men’s salon · {shop.area}, Kerala</p>
               <h1 className="display text-[3.4rem] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[8.5rem]">
                 Sharp cuts.
                 <br />
@@ -28,7 +28,7 @@ export default function Home() {
             </Reveal>
             <Reveal delay={150}>
               <p className="mt-8 max-w-lg text-lg text-muted leading-relaxed">
-                Precision haircuts, clean fades and proper beard work, done with care in a relaxed chair in Perambra.
+                Precision haircuts, clean fades and proper beard work, done with care in a relaxed chair in {shop.area}.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link to="/contact" className="btn-dark">Book a visit <ArrowRight size={16} /></Link>

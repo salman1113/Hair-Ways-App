@@ -6,12 +6,14 @@ export const shop = {
   name: 'Hair Ways',
   tagline: 'Classic cuts & modern grooming',
   // Phone in international format, digits only (used for call + WhatsApp links)
-  phone: '919876543210',
-  phoneDisplay: '+91 98765 43210',
+  phone: '919846752402',
+  phoneDisplay: '+91 98467 52402',
   email: 'hello@hairways.com',
-  address: 'Perambra, Calicut, Kerala',
-  // Search text used for the Google Maps embed and "Get directions" link
-  mapQuery: 'Hair Ways Salon, Perambra, Kozhikode, Kerala',
+  // Short place name used in headings and text
+  area: 'Nadapuram',
+  address: 'Nadapuram – Kuttiady Rd, Nadapuram, Kerala 673504',
+  // Google Maps plus code, used for the map embed and "Get directions" link
+  mapQuery: 'MMQ5+44R Nadapuram, Kerala 673504',
   instagram: 'https://www.instagram.com/',
   facebook: 'https://www.facebook.com/',
 }

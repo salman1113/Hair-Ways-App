@@ -29,13 +29,14 @@ export default function Header() {
   }, [open])
 
   return (
+    <>
     <header
       className={`sticky top-0 z-50 transition-colors duration-300 ${
         scrolled || open ? 'bg-paper/90 backdrop-blur-md border-b border-line' : 'bg-paper border-b border-transparent'
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between">
-        <Link to="/" className="flex items-center gap-3" aria-label="Hair Ways home" onClick={close}>
+        <Link to="/" className="flex items-center gap-3 py-1.5" aria-label="Hair Ways home" onClick={close}>
           <img src="/icon.png" alt="" className="h-9 w-9 object-contain" />
           <span className="font-display text-2xl tracking-tight">Hair Ways</span>
         </Link>
@@ -75,8 +76,12 @@ export default function Header() {
         </button>
       </div>
 
+    </header>
+
+    {/* Mobile menu: rendered outside the header so the header's blur
+        doesn't trap this full-screen panel inside the header's box */}
       {open && (
-        <div className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 bg-paper overflow-y-auto">
+        <div className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 z-40 bg-paper overflow-y-auto">
           <nav className="container-x py-8" aria-label="Mobile">
             <ul className="divide-y divide-line border-y border-line">
               {links.map((l) => (
@@ -99,6 +104,6 @@ export default function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   )
 }

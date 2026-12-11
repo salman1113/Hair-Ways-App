@@ -55,7 +55,7 @@ body {
 }
 
 @utility link-arrow {
-  @apply inline-flex items-center gap-2 text-sm font-semibold border-b border-ink/30 pb-1 hover:border-brass hover:text-brass transition-colors;
+  @apply inline-flex items-center gap-2 text-sm font-semibold border-b border-ink/30 pb-1 hover:border-brass hover:text-brass transition-colors relative before:absolute before:-inset-x-2 before:-inset-y-3 before:content-[''];
 }
 
 /* Fade-up on scroll (see Reveal.jsx) */

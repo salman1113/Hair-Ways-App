@@ -13,7 +13,7 @@ export default function Footer() {
               <span className="font-display text-3xl text-paper tracking-tight">Hair Ways</span>
             </Link>
             <p className="mt-5 max-w-xs leading-relaxed">
-              {shop.tagline} in {shop.address.split(',')[0]}. Stay sharp, stay confident.
+              {shop.tagline} in {shop.area}. Stay sharp, stay confident.
             </p>
             <div className="mt-6 flex gap-3">
               <a href={shop.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-paper/20 hover:bg-brass hover:border-brass hover:text-ink transition-colors">
@@ -55,7 +55,7 @@ export default function Footer() {
 
         <div className="mt-16 pt-8 border-t border-paper/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-paper/40">
           <p>© {new Date().getFullYear()} Hair Ways. All rights reserved.</p>
-          <p>Perambra · Calicut · Kerala</p>
+          <p>Nadapuram · Kozhikode · Kerala</p>
         </div>
       </div>
     </footer>

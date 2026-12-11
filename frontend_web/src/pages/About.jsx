@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { images, features, steps } from '../siteData'
+import { images, features, steps, shop } from '../siteData'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
@@ -20,7 +20,7 @@ export default function About() {
       <PageHero
         eyebrow="About Hair Ways"
         title={<>Grooming with <em className="font-normal text-brass">character.</em></>}
-        text="Hair Ways is a men’s grooming salon in Perambra, Calicut. We blend classic barbering with modern style, and we keep things simple: great cuts, honest advice and a chair you’ll want to come back to."
+        text={`Hair Ways is a men’s grooming salon in ${shop.area}, Kozhikode. We blend classic barbering with modern style, and we keep things simple: great cuts, honest advice and a chair you’ll want to come back to.`}
       />
 
       {/* ── Story ─────────────────────────────── */}
@@ -36,7 +36,7 @@ export default function About() {
             </Reveal>
             <Reveal>
               <p>
-                We started Hair Ways because we wanted a place where men in Perambra could get a genuinely good haircut
+                We started Hair Ways because we wanted a place where men in {shop.area} could get a genuinely good haircut
                 without the rush. A place that feels relaxed, looks clean, and where the barber actually listens.
               </p>
             </Reveal>
