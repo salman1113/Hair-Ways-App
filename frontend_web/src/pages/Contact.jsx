@@ -56,8 +56,7 @@ function BookingForm() {
       `Time: ${slot.label}`,
       form.note && `Note: ${form.note}`,
     ].filter(Boolean)
-    window.open(whatsappLink(lines.join('
-')), '_blank', 'noopener,noreferrer')
+    window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer')
   }
 
   return (
