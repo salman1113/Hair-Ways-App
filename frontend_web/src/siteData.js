@@ -4,36 +4,45 @@
 
 export const shop = {
   name: 'Hair Ways',
-  tagline: 'Classic cuts & modern grooming',
+  fullName: 'Hair Ways Gents Beauty Parlour',
+  tagline: 'Gents hair & grooming',
+  since: 2019,
   // Phone in international format, digits only (used for call + WhatsApp links)
   phone: '919846452402',
   phoneDisplay: '+91 98464 52402',
-  email: 'hello@hairways.com',
   // Short place name used in headings and text
   area: 'Nadapuram',
-  address: 'Nadapuram – Kuttiady Rd, Nadapuram, Kerala 673504',
+  address: 'Nadapuram – Kuttiady Rd, Nadapuram, Kozhikode, Kerala 673504',
   // Google Maps plus code, used for the map embed and "Get directions" link
   mapQuery: 'MMQ5+44R Nadapuram, Kerala 673504',
-  instagram: 'https://www.instagram.com/',
-  facebook: 'https://www.facebook.com/',
+  instagram: 'https://www.instagram.com/hairwaysnadapuram/',
+  instagramHandle: '@hairwaysnadapuram',
+  payments: 'Cash, UPI and tap-to-pay',
 }
+
+export const yearsOpen = () => new Date().getFullYear() - shop.since
 
 export const whatsappLink = (text = 'Hi Hair Ways, I would like to book an appointment.') =>
   `https://wa.me/${shop.phone}?text=${encodeURIComponent(text)}`
 
 export const callLink = `tel:+${shop.phone}`
-export const mailLink = `mailto:${shop.email}`
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.mapQuery)}`
 export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.mapQuery)}&output=embed`
 
 export const hours = [
-  { day: 'Monday', time: '9:00 AM – 8:00 PM' },
-  { day: 'Tuesday', time: '9:00 AM – 8:00 PM' },
-  { day: 'Wednesday', time: '9:00 AM – 8:00 PM' },
-  { day: 'Thursday', time: '9:00 AM – 8:00 PM' },
-  { day: 'Friday', time: '9:00 AM – 8:00 PM' },
-  { day: 'Saturday', time: '9:00 AM – 8:00 PM' },
-  { day: 'Sunday', time: '9:00 AM – 8:00 PM' },
+  { day: 'Monday', time: '9:00 AM – 9:00 PM' },
+  { day: 'Tuesday', time: '9:00 AM – 9:00 PM' },
+  { day: 'Wednesday', time: '9:00 AM – 9:00 PM' },
+  { day: 'Thursday', time: '9:00 AM – 9:00 PM' },
+  { day: 'Friday', time: '9:00 AM – 9:00 PM' },
+  { day: 'Saturday', time: '8:00 AM – 9:00 PM' },
+  { day: 'Sunday', time: '8:00 AM – 9:00 PM' },
+]
+
+// Short version of the hours, used in the footer
+export const hoursSummary = [
+  { days: 'Mon – Fri', time: '9 AM – 9 PM' },
+  { days: 'Sat – Sun', time: '8 AM – 9 PM' },
 ]
 
 export const todayHours = () => {
@@ -45,7 +54,7 @@ export const todayHours = () => {
 // lastSlot is the latest start time, so the cut finishes before closing.
 export const booking = {
   firstSlot: '09:00',
-  lastSlot: '19:30',
+  lastSlot: '20:30',
   slotMinutes: 30,
 }
 
@@ -76,47 +85,51 @@ export const isClosedOn = (date) => {
 }
 
 // Services, grouped by category. Shown in full on the Services page;
-// the first item of each category is featured on the Home page.
+// the first two of each category are featured on the Home page.
 export const serviceGroups = [
   {
     category: 'Hair',
     items: [
-      { name: 'Haircut & Style', text: 'A consultation, precision cut and finish styled to suit your face shape and hair type.' },
-      { name: 'Skin & Taper Fades', text: 'Low, mid or high fades blended clean, paired with any style on top.' },
-      { name: 'Kids’ Haircut', text: 'Patient, friendly cuts for young clients.' },
-      { name: 'Hair Colouring', text: 'Grey coverage, highlights or full colour using quality, skin-safe products.' },
+      { name: 'Haircuts', text: 'Classic and modern cuts, from low fades and crops to wolf cuts, shaped to suit you.' },
+      { name: 'Kids’ Haircuts', text: 'Patient, friendly cuts in a kid-friendly salon.' },
+      { name: 'Styling & Blow-dry', text: 'Blow-drying, curling and styling for a finished look, for every day or a big day.' },
+      { name: 'Hair Colouring', text: 'Grey coverage, highlights or full colour.' },
+      { name: 'Straightening & Rebonding', text: 'Smooth, straight, manageable hair that lasts.' },
+      { name: 'Hair Spa', text: 'A nourishing treatment for healthier hair and a relaxed scalp.' },
     ],
   },
   {
-    category: 'Beard & Shave',
+    category: 'Beard',
     items: [
-      { name: 'Beard Trim & Shaping', text: 'Sharp line-ups, shaping and conditioning for a clean, defined beard.' },
-      { name: 'Hot Towel Shave', text: 'A traditional straight-razor shave with hot towels for a smooth, close finish.' },
-      { name: 'Beard Colouring', text: 'Natural-looking colour to even out or refresh your beard.' },
+      { name: 'Beard Styling', text: 'Precision shaping and sharp line-ups for a defined beard.' },
+      { name: 'Trim & Shave', text: 'A neat trim or a clean, close shave.' },
+      { name: 'Beard Care', text: 'Conditioning and care to keep your beard soft and healthy.' },
     ],
   },
   {
-    category: 'Skin & Care',
+    category: 'Skin & Grooming',
     items: [
       { name: 'Facials', text: 'Cleansing and refreshing facials made for men’s skin.' },
-      { name: 'Hair Spa', text: 'Nourishing treatment for healthier hair and a relaxed scalp.' },
-      { name: 'Head Massage', text: 'A calm, stress-relieving massage to round off your visit.' },
+      { name: 'Clean-up', text: 'A quick skin refresh that leaves your face clear and bright.' },
+      { name: 'Tan Removal', text: 'Treatment to lift sun tan and even out your skin tone.' },
+      { name: 'Hair Removal', text: 'Neat, hygienic hair removal.' },
+      { name: 'Groom Makeup', text: 'Complete grooming and makeup for the groom’s big day.' },
     ],
   },
 ]
 
 export const features = [
-  { title: 'Skilled barbers', text: 'Experienced hands who take the time to get your cut right.' },
-  { title: 'Quality products', text: 'Dermatologically tested grooming products, nothing harsh.' },
-  { title: 'Clean & hygienic', text: 'Sanitised tools and fresh towels for every client.' },
-  { title: 'Made for you', text: 'Every cut starts with a chat about what you want.' },
+  { title: 'Since 2019', text: 'Years of modern looks and sharp finishes in Nadapuram.' },
+  { title: 'Open every day', text: 'Walk in or book ahead, seven days a week, until 9 PM.' },
+  { title: 'Kid-friendly', text: 'A relaxed salon where kids are welcome too.' },
+  { title: 'Easy payment', text: 'Pay by cash, UPI or tap-to-pay.' },
 ]
 
 export const steps = [
-  { title: 'Book', text: 'Call or WhatsApp us with a day and time. Walk-ins welcome when a chair is free.' },
+  { title: 'Book', text: 'Call or WhatsApp us with a day and time, or just walk in.' },
   { title: 'Consult', text: 'Tell us what you like. We suggest what suits your face shape and hair.' },
   { title: 'Cut', text: 'Sit back while your barber works with care and attention to detail.' },
-  { title: 'Finish', text: 'Styled, cleaned up and ready. We’ll show you how to keep it looking sharp.' },
+  { title: 'Finish', text: 'Styled, cleaned up and ready. Pay by cash, UPI or tap-to-pay.' },
 ]
 
 // Photos live in public/styles/. Add or swap files there and list them here.
@@ -154,9 +167,11 @@ export const images = {
 }
 
 export const faqs = [
-  { q: 'How do I book an appointment?', a: 'Call us, send a WhatsApp message, or use the booking form above. We’ll confirm your slot. Walk-ins are welcome when a chair is free.' },
-  { q: 'What are your opening hours?', a: 'We are open every day, including Sunday, from 9:00 AM to 8:00 PM.' },
+  { q: 'How do I book an appointment?', a: 'Call us, send a WhatsApp message, or use the booking form above. Walk-ins are welcome every day too.' },
+  { q: 'What are your opening hours?', a: 'Monday to Friday, 9:00 AM to 9:00 PM. Saturday and Sunday, 8:00 AM to 9:00 PM.' },
+  { q: 'When is the salon busiest?', a: 'Sunday afternoons and evenings are our peak time. Come earlier in the day or book ahead to avoid a wait.' },
+  { q: 'Do you cut kids’ hair?', a: 'Yes. We’re a kid-friendly salon and happy to cut hair for children of all ages.' },
   { q: 'How much does a haircut cost?', a: 'Prices depend on the service and your hair length. Message us on WhatsApp and we’ll share our current price list.' },
-  { q: 'Which payment methods do you accept?', a: 'Cash, UPI (Google Pay, PhonePe, Paytm) and cards.' },
-  { q: 'Are the products you use safe?', a: 'Yes. We use only quality, dermatologically tested grooming products.' },
+  { q: 'Which payment methods do you accept?', a: 'Cash, UPI and tap-to-pay.' },
+  { q: 'Do you do groom makeup for weddings?', a: 'Yes. Contact us ahead of the date so we can plan your full groom package.' },
 ]

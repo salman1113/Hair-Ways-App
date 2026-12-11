@@ -5,7 +5,7 @@ import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
 import usePageTitle from '../usePageTitle'
 
-const ticker = ['Haircuts', 'Skin Fades', 'Beard Styling', 'Hot Towel Shave', 'Hair Colour', 'Facials', 'Hair Spa']
+const ticker = ['Haircuts', 'Low Fades', 'Wolf Cuts', 'Beard Styling', 'Hair Colour', 'Rebonding', 'Hair Spa', 'Facials', 'Groom Makeup']
 const featured = serviceGroups.flatMap((g) => g.items.slice(0, 2).map((s) => ({ ...s, category: g.category })))
 
 export default function Home() {
@@ -19,7 +19,7 @@ export default function Home() {
         <div className="container-x relative grid lg:grid-cols-12 gap-12 pt-12 md:pt-20 pb-16 lg:pb-24 items-center">
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="eyebrow mb-8 flex items-center gap-2"><MapPin size={13} /> Men’s salon · {shop.area}, Kerala</p>
+              <p className="eyebrow mb-8 flex items-center gap-2"><MapPin size={13} /> Gents hair & grooming · {shop.area} · Since {shop.since}</p>
               <h1 className="display text-[3.4rem] leading-[0.95] sm:text-7xl md:text-8xl xl:text-[8.5rem]">
                 Sharp cuts.
                 <br />
@@ -28,7 +28,7 @@ export default function Home() {
             </Reveal>
             <Reveal delay={150}>
               <p className="mt-8 max-w-lg text-lg text-muted leading-relaxed">
-                Precision haircuts, clean fades and proper beard work, done with care in a relaxed chair in {shop.area}.
+                Modern looks and sharp finishes in {shop.area} since {shop.since}. Haircuts, beard styling, colour, facials and more, open every day.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link to="/contact" className="btn-dark">Book a visit <ArrowRight size={16} /></Link>
@@ -54,7 +54,7 @@ export default function Home() {
               </div>
               <div className="absolute -left-4 sm:-left-10 bottom-10 bg-paper border border-line rounded-2xl px-5 py-4 shadow-[0_12px_40px_rgba(23,20,15,0.12)]">
                 <p className="font-display text-3xl">Open daily</p>
-                <p className="text-xs text-muted mt-0.5">9 AM – 8 PM · Walk-ins welcome</p>
+                <p className="text-xs text-muted mt-0.5">Till 9 PM · Walk-ins welcome</p>
               </div>
             </div>
           </Reveal>
@@ -88,8 +88,8 @@ export default function Home() {
             <p className="eyebrow mb-5">01 — Welcome</p>
             <h2 className="display text-4xl md:text-6xl">A neighbourhood barber that takes its time.</h2>
             <p className="mt-6 text-muted leading-relaxed text-lg">
-              At Hair Ways we believe a good haircut starts with listening. Tell us what you like, and we’ll shape a cut
-              that suits your face, your hair and the way you live, then finish it properly.
+              Hair Ways has been part of Nadapuram since {shop.since}. A good haircut starts with listening: tell us what
+              you like, and we’ll shape a cut that suits your face and your hair, then finish it properly.
             </p>
             <Link to="/about" className="link-arrow mt-8">Our story <ArrowRight size={15} /></Link>
           </Reveal>

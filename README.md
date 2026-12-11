@@ -1,6 +1,6 @@
 # Hair Ways — Website
 
-The website for **Hair Ways**, a men's grooming salon in Nadapuram, Kozhikode ([hairways.in](https://www.hairways.in)).
+The website for **Hair Ways Gents Beauty Parlour**, a men's grooming salon in Nadapuram, Kozhikode, since 2019 ([hairways.in](https://www.hairways.in)).
 
 A static multi-page website: no backend, no database, no login. Customers book by phone or WhatsApp
 (the booking form on the Contact page opens WhatsApp with their details filled in).
@@ -17,9 +17,9 @@ A static multi-page website: no backend, no database, no login. Customers book b
 
 All shop details are in one file: [`frontend_web/src/siteData.js`](frontend_web/src/siteData.js)
 
-- phone number and WhatsApp number, email, address, map location
-- Instagram / Facebook links
-- opening hours
+- phone / WhatsApp number, address, map location
+- Instagram link
+- opening hours and booking time slots
 - services, FAQs, gallery photos and page images
 
 Gallery photos are in `frontend_web/public/styles/`. The logo is `frontend_web/public/icon.png`.

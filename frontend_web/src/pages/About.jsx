@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { images, features, steps, shop } from '../siteData'
+import { images, features, steps, shop, yearsOpen } from '../siteData'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
@@ -20,7 +20,7 @@ export default function About() {
       <PageHero
         eyebrow="About Hair Ways"
         title={<>Grooming with <em className="font-normal text-brass">character.</em></>}
-        text={`Hair Ways is a men’s grooming salon in ${shop.area}, Kozhikode. We blend classic barbering with modern style, and we keep things simple: great cuts, honest advice and a chair you’ll want to come back to.`}
+        text={`${shop.fullName} is a men’s grooming salon on Nadapuram – Kuttiady Road. Since ${shop.since} we’ve been delivering modern looks and sharp finishes, seven days a week.`}
       />
 
       {/* ── Story ─────────────────────────────── */}
@@ -32,18 +32,18 @@ export default function About() {
           <div className="lg:col-span-6 lg:col-start-7 space-y-8 text-lg leading-relaxed text-muted">
             <Reveal>
               <p className="eyebrow mb-5">Our story</p>
-              <h2 className="display text-4xl md:text-5xl text-ink">Built around one simple idea: do every cut properly.</h2>
+              <h2 className="display text-4xl md:text-5xl text-ink">Sharp finishes in {shop.area} since {shop.since}.</h2>
             </Reveal>
             <Reveal>
               <p>
-                We started Hair Ways because we wanted a place where men in {shop.area} could get a genuinely good haircut
-                without the rush. A place that feels relaxed, looks clean, and where the barber actually listens.
+                Hair Ways opened in {shop.since} with a simple aim: to give the men and boys of {shop.area} modern
+                haircuts and grooming, done properly. {yearsOpen()} years on, it’s still what we do every day.
               </p>
             </Reveal>
             <Reveal>
               <p>
-                Today we offer everything from classic cuts and skin fades to beard styling, hot towel shaves, colour and
-                facials. Whatever you come in for, you get the same attention to detail and the same friendly welcome.
+                Today we offer the full range, from low fades, wolf cuts and kids’ haircuts to beard styling, colouring,
+                straightening, rebonding, hair spa, facials, tan removal and groom makeup. Walk in any day, or book ahead.
               </p>
             </Reveal>
             <Reveal>

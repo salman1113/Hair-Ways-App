@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Instagram, Facebook } from 'lucide-react'
-import { shop, hours, callLink, mailLink, mapsLink } from '../siteData'
+import { Instagram } from 'lucide-react'
+import { shop, hoursSummary, callLink, mapsLink } from '../siteData'
 
 export default function Footer() {
   return (
@@ -13,14 +13,11 @@ export default function Footer() {
               <span className="font-display text-3xl text-paper tracking-tight">Hair Ways</span>
             </Link>
             <p className="mt-5 max-w-xs leading-relaxed">
-              {shop.tagline} in {shop.area}. Stay sharp, stay confident.
+              {shop.fullName}. {shop.tagline} in {shop.area} since {shop.since}.
             </p>
             <div className="mt-6 flex gap-3">
-              <a href={shop.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-paper/20 hover:bg-brass hover:border-brass hover:text-ink transition-colors">
-                <Instagram size={17} />
-              </a>
-              <a href={shop.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-paper/20 hover:bg-brass hover:border-brass hover:text-ink transition-colors">
-                <Facebook size={17} />
+              <a href={shop.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 rounded-full border border-paper/20 py-2 pl-2 pr-4 text-sm hover:bg-brass hover:border-brass hover:text-ink transition-colors">
+                <span className="grid h-7 w-7 place-items-center"><Instagram size={17} /></span> {shop.instagramHandle}
               </a>
             </div>
           </div>
@@ -40,20 +37,15 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li><a href={mapsLink} target="_blank" rel="noopener noreferrer" className="hover:text-paper">{shop.address}</a></li>
               <li><a href={callLink} className="hover:text-paper">{shop.phoneDisplay}</a></li>
-              <li><a href={mailLink} className="hover:text-paper">{shop.email}</a></li>
             </ul>
           </div>
 
           <div className="md:col-span-3">
             <p className="eyebrow mb-5">Hours</p>
             <ul className="space-y-2 text-sm">
-              {hours.every((h) => h.time === hours[0].time) ? (
-                <li className="flex justify-between gap-4"><span>Every day</span><span className="text-paper">{hours[0].time}</span></li>
-              ) : (
-                hours.map((h) => (
-                  <li key={h.day} className="flex justify-between gap-4"><span>{h.day}</span><span className="text-paper">{h.time}</span></li>
-                ))
-              )}
+              {hoursSummary.map((h) => (
+                <li key={h.days} className="flex justify-between gap-4"><span>{h.days}</span><span className="text-paper">{h.time}</span></li>
+              ))}
             </ul>
           </div>
         </div>

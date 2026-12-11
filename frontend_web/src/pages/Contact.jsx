@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Phone, Mail, MapPin, Navigation, Plus, Minus } from 'lucide-react'
-import { shop, hours, faqs, serviceGroups, callLink, mailLink, whatsappLink, mapsLink, mapsEmbed, todayHours, timeSlots, isClosedOn } from '../siteData'
+import { Phone, Instagram, MapPin, Navigation, Plus, Minus } from 'lucide-react'
+import { shop, hours, faqs, serviceGroups, callLink, whatsappLink, mapsLink, mapsEmbed, todayHours, timeSlots, isClosedOn } from '../siteData'
 import PageHero from '../components/PageHero'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import Reveal from '../components/Reveal'
@@ -146,7 +146,7 @@ export default function Contact() {
   const methods = [
     { icon: Phone, label: 'Call us', value: shop.phoneDisplay, href: callLink },
     { icon: WhatsAppIcon, label: 'WhatsApp', value: shop.phoneDisplay, href: whatsappLink(), external: true },
-    { icon: Mail, label: 'Email', value: shop.email, href: mailLink },
+    { icon: Instagram, label: 'Instagram', value: shop.instagramHandle, href: shop.instagram, external: true },
     { icon: MapPin, label: 'Visit', value: shop.address, href: mapsLink, external: true },
   ]
 
