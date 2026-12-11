@@ -1,47 +1,45 @@
-import React from 'react';
-import { Scissors, Instagram, Facebook, Twitter, MapPin, Mail, Phone } from 'lucide-react';
+import { Instagram, Facebook, Phone, Mail, MapPin } from 'lucide-react'
+import { shop, callLink } from '../siteData'
 
-const Footer = () => {
-    return (
-        <footer className="bg-[#f8f5f2] py-20 border-t border-gray-200">
-            <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+export default function Footer() {
+  return (
+    <footer className="bg-ink text-white/60 pt-16 pb-8">
+      <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-3 gap-10">
+        <div>
+          <div className="flex items-center gap-2.5 mb-4">
+            <img src="/icon.png" alt="" className="w-10 h-10 object-contain" />
+            <span className="text-2xl font-bold text-white tracking-tight">Hair Ways<span className="text-gold">.</span></span>
+          </div>
+          <p className="max-w-xs text-sm">Stay sharp, stay confident. {shop.tagline}.</p>
+          <div className="flex gap-3 mt-6">
+            <a href={shop.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2.5 rounded-full border border-white/15 hover:bg-gold hover:border-gold hover:text-black transition-colors">
+              <Instagram size={18} />
+            </a>
+            <a href={shop.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2.5 rounded-full border border-white/15 hover:bg-gold hover:border-gold hover:text-black transition-colors">
+              <Facebook size={18} />
+            </a>
+          </div>
+        </div>
 
-                <div className="md:col-span-1">
-                    <div className="flex items-center gap-2 mb-6">
-                        <div className="p-2 bg-[#C19D6C] rounded-full text-white"><Scissors size={20} /></div>
-                        <h2 className="text-2xl font-bold text-black tracking-tight">Hair Ways.</h2>
-                    </div>
-                </div>
+        <div className="text-sm space-y-2.5">
+          <p className="text-white font-semibold mb-3">Explore</p>
+          <a href="#about" className="block hover:text-gold">About</a>
+          <a href="#services" className="block hover:text-gold">Services</a>
+          <a href="#gallery" className="block hover:text-gold">Gallery</a>
+          <a href="#visit" className="block hover:text-gold">Hours & Location</a>
+        </div>
 
-                <div className="md:col-span-2">
-                    <h3 className="text-3xl md:text-4xl font-bold mb-6 text-[#1A1A1A]">
-                        Stay sharp, stay confident – <br /> classic cuts & modern grooming.
-                    </h3>
-                    <div className="flex gap-4 mb-8">
-                        <div className="p-3 bg-white rounded-full border border-gray-200 hover:bg-[#C19D6C] hover:border-[#C19D6C] hover:text-white transition cursor-pointer"><Facebook size={18} /></div>
-                        <div className="p-3 bg-white rounded-full border border-gray-200 hover:bg-[#C19D6C] hover:border-[#C19D6C] hover:text-white transition cursor-pointer"><Twitter size={18} /></div>
-                        <div className="p-3 bg-white rounded-full border border-gray-200 hover:bg-[#C19D6C] hover:border-[#C19D6C] hover:text-white transition cursor-pointer"><Instagram size={18} /></div>
-                    </div>
-                </div>
+        <div className="text-sm space-y-3">
+          <p className="text-white font-semibold mb-3">Contact</p>
+          <a href={callLink} className="flex items-center gap-2 hover:text-gold"><Phone size={14} /> {shop.phoneDisplay}</a>
+          <a href={`mailto:${shop.email}`} className="flex items-center gap-2 hover:text-gold"><Mail size={14} /> {shop.email}</a>
+          <p className="flex items-center gap-2"><MapPin size={14} /> {shop.address}</p>
+        </div>
+      </div>
 
-                <div className="space-y-4 text-sm text-gray-500">
-                    <p className="font-bold text-black mb-2">Contact Us</p>
-                    <p className="flex items-center gap-2"><Phone size={14} /> +91 98765 43210</p>
-                    <p className="flex items-center gap-2"><Mail size={14} /> hello@hairways.com</p>
-                    <p className="flex items-center gap-2 max-w-xs"><MapPin size={14} className="flex-shrink-0" /> Perambra, Calicut, Kerala</p>
-                </div>
-
-            </div>
-
-            <div className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
-                <p>© 2026 Hair Ways. All Rights Reserved.</p>
-                <div className="flex gap-6 mt-4 md:mt-0">
-                    <a href="#" className="hover:text-black">Privacy Policy</a>
-                    <a href="#" className="hover:text-black">Terms of Service</a>
-                </div>
-            </div>
-        </footer>
-    );
-};
-
-export default Footer;
+      <div className="mx-auto max-w-7xl px-6 mt-12 pt-6 border-t border-white/10 text-xs text-white/40">
+        © {new Date().getFullYear()} Hair Ways. All rights reserved.
+      </div>
+    </footer>
+  )
+}
