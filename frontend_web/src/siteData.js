@@ -33,12 +33,46 @@ export const hours = [
   { day: 'Thursday', time: '9:00 AM – 8:00 PM' },
   { day: 'Friday', time: '9:00 AM – 8:00 PM' },
   { day: 'Saturday', time: '9:00 AM – 8:00 PM' },
-  { day: 'Sunday', time: 'Closed' },
+  { day: 'Sunday', time: '9:00 AM – 8:00 PM' },
 ]
 
 export const todayHours = () => {
   const day = new Date().toLocaleDateString('en-US', { weekday: 'long' })
   return hours.find((h) => h.day === day) ?? hours[0]
+}
+
+// Booking form: the times customers can pick (24-hour clock).
+// lastSlot is the latest start time, so the cut finishes before closing.
+export const booking = {
+  firstSlot: '09:00',
+  lastSlot: '19:30',
+  slotMinutes: 30,
+}
+
+const toMinutes = (hhmm) => {
+  const [h, m] = hhmm.split(':').map(Number)
+  return h * 60 + m
+}
+
+export const formatTime = (mins) => {
+  const h = Math.floor(mins / 60)
+  const m = mins % 60
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`
+}
+
+// All bookable slots, e.g. [{ minutes: 540, label: '9:00 AM' }, ...]
+export const timeSlots = (() => {
+  const out = []
+  for (let t = toMinutes(booking.firstSlot); t <= toMinutes(booking.lastSlot); t += booking.slotMinutes) {
+    out.push({ minutes: t, label: formatTime(t) })
+  }
+  return out
+})()
+
+// A day listed as 'Closed' in `hours` can't be booked
+export const isClosedOn = (date) => {
+  const day = date.toLocaleDateString('en-US', { weekday: 'long' })
+  return hours.find((h) => h.day === day)?.time === 'Closed'
 }
 
 // Services, grouped by category. Shown in full on the Services page;
@@ -121,7 +155,7 @@ export const images = {
 
 export const faqs = [
   { q: 'How do I book an appointment?', a: 'Call us, send a WhatsApp message, or use the booking form above. We’ll confirm your slot. Walk-ins are welcome when a chair is free.' },
-  { q: 'What are your opening hours?', a: 'We are open Monday to Saturday, 9:00 AM to 8:00 PM. We are closed on Sundays.' },
+  { q: 'What are your opening hours?', a: 'We are open every day, including Sunday, from 9:00 AM to 8:00 PM.' },
   { q: 'How much does a haircut cost?', a: 'Prices depend on the service and your hair length. Message us on WhatsApp and we’ll share our current price list.' },
   { q: 'Which payment methods do you accept?', a: 'Cash, UPI (Google Pay, PhonePe, Paytm) and cards.' },
   { q: 'Are the products you use safe?', a: 'Yes. We use only quality, dermatologically tested grooming products.' },

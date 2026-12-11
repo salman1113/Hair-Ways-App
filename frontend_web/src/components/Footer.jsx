@@ -47,8 +47,13 @@ export default function Footer() {
           <div className="md:col-span-3">
             <p className="eyebrow mb-5">Hours</p>
             <ul className="space-y-2 text-sm">
-              <li className="flex justify-between gap-4"><span>Mon – Sat</span><span className="text-paper">{hours[0].time}</span></li>
-              <li className="flex justify-between gap-4"><span>Sunday</span><span className="text-paper">{hours[6].time}</span></li>
+              {hours.every((h) => h.time === hours[0].time) ? (
+                <li className="flex justify-between gap-4"><span>Every day</span><span className="text-paper">{hours[0].time}</span></li>
+              ) : (
+                hours.map((h) => (
+                  <li key={h.day} className="flex justify-between gap-4"><span>{h.day}</span><span className="text-paper">{h.time}</span></li>
+                ))
+              )}
             </ul>
           </div>
         </div>

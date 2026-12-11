@@ -53,7 +53,7 @@ export default function Home() {
                 />
               </div>
               <div className="absolute -left-4 sm:-left-10 bottom-10 bg-paper border border-line rounded-2xl px-5 py-4 shadow-[0_12px_40px_rgba(23,20,15,0.12)]">
-                <p className="font-display text-3xl">Mon–Sat</p>
+                <p className="font-display text-3xl">Open daily</p>
                 <p className="text-xs text-muted mt-0.5">9 AM – 8 PM · Walk-ins welcome</p>
               </div>
             </div>

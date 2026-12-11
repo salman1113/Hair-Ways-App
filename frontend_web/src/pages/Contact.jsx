@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Phone, Mail, MapPin, Navigation, Plus, Minus } from 'lucide-react'
-import { shop, hours, faqs, serviceGroups, callLink, mailLink, whatsappLink, mapsLink, mapsEmbed, todayHours } from '../siteData'
+import { shop, hours, faqs, serviceGroups, callLink, mailLink, whatsappLink, mapsLink, mapsEmbed, todayHours, timeSlots, isClosedOn } from '../siteData'
 import PageHero from '../components/PageHero'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import Reveal from '../components/Reveal'
@@ -10,21 +10,54 @@ const allServices = serviceGroups.flatMap((g) => g.items.map((s) => s.name))
 const field =
   'w-full rounded-xl border border-line bg-paper px-4 py-3.5 text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink transition-colors'
 
+// Local date as yyyy-mm-dd (the format date inputs use)
+const toISODate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+// Slots still available on a date: on today, only times that haven't passed yet
+function slotsFor(dateStr) {
+  if (!dateStr || dateStr !== toISODate(new Date())) return timeSlots
+  const now = new Date()
+  const nowMins = now.getHours() * 60 + now.getMinutes()
+  return timeSlots.filter((s) => s.minutes > nowMins)
+}
+
 function BookingForm() {
   const [form, setForm] = useState({ name: '', service: allServices[0], date: '', time: '', note: '' })
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
+  const today = toISODate(new Date())
+  const chosenDate = form.date ? new Date(`${form.date}T00:00`) : null
+  const inPast = form.date && form.date < today
+  const closed = chosenDate && isClosedOn(chosenDate)
+  const slots = slotsFor(form.date)
+  const dateProblem = inPast
+    ? 'Please choose today or a later date.'
+    : closed
+      ? 'We are closed on that day. Please choose another date.'
+      : form.date && slots.length === 0
+        ? 'No more slots today. Please choose another date.'
+        : ''
+
+  // Changing the date clears a time that isn't available on the new date
+  const setDate = (e) => {
+    const date = e.target.value
+    setForm((f) => ({ ...f, date, time: slotsFor(date).some((s) => String(s.minutes) === f.time) ? f.time : '' }))
+  }
+
   const submit = (e) => {
     e.preventDefault()
+    if (dateProblem) return
+    const slot = timeSlots.find((s) => String(s.minutes) === form.time)
     const lines = [
       'Hi Hair Ways, I would like to book an appointment.',
       `Name: ${form.name}`,
       `Service: ${form.service}`,
-      form.date && `Date: ${form.date}`,
-      form.time && `Time: ${form.time}`,
+      `Date: ${chosenDate.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}`,
+      `Time: ${slot.label}`,
       form.note && `Note: ${form.note}`,
     ].filter(Boolean)
-    window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer')
+    window.open(whatsappLink(lines.join('
+')), '_blank', 'noopener,noreferrer')
   }
 
   return (
@@ -45,14 +78,37 @@ function BookingForm() {
       </label>
       <div className="grid sm:grid-cols-2 gap-5">
         <label className="block">
-          <span className="text-sm font-semibold">Preferred date</span>
-          <input type="date" value={form.date} onChange={set('date')} className={`${field} mt-2`} />
+          <span className="text-sm font-semibold">Date</span>
+          <input
+            type="date"
+            required
+            min={today}
+            value={form.date}
+            onChange={setDate}
+            className={`${field} mt-2 ${dateProblem ? '!border-red-600' : ''}`}
+            aria-invalid={dateProblem ? 'true' : undefined}
+            aria-describedby="date-help"
+          />
         </label>
         <label className="block">
-          <span className="text-sm font-semibold">Preferred time</span>
-          <input type="time" value={form.time} onChange={set('time')} className={`${field} mt-2`} min="09:00" max="20:00" />
+          <span className="text-sm font-semibold">Time</span>
+          <select
+            required
+            value={form.time}
+            onChange={set('time')}
+            disabled={!form.date || Boolean(dateProblem)}
+            className={`${field} mt-2 disabled:opacity-50 disabled:cursor-not-allowed`}
+          >
+            <option value="" disabled>{form.date ? 'Choose a time' : 'Pick a date first'}</option>
+            {slots.map((s) => (
+              <option key={s.minutes} value={s.minutes}>{s.label}</option>
+            ))}
+          </select>
         </label>
       </div>
+      <p id="date-help" className={`-mt-2 text-sm ${dateProblem ? 'text-red-700 font-medium' : 'text-muted'}`}>
+        {dateProblem || `Bookings from ${timeSlots[0].label} to ${timeSlots[timeSlots.length - 1].label}, every day.`}
+      </p>
       <label className="block">
         <span className="text-sm font-semibold">Anything else? <span className="font-normal text-muted">(optional)</span></span>
         <textarea value={form.note} onChange={set('note')} rows={3} className={`${field} mt-2 resize-none`} placeholder="Style you want, number of people…" />
