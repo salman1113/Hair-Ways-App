@@ -1,4 +1,5 @@
-import { Phone, MessageCircle } from 'lucide-react'
+import { Phone } from 'lucide-react'
+import WhatsAppIcon from './WhatsAppIcon'
 import { callLink, whatsappLink, todayHours } from '../siteData'
 import Reveal from './Reveal'
 
@@ -19,7 +20,7 @@ export default function CtaBand({ title = 'Ready for a fresh cut?' }) {
           <div className="flex flex-wrap gap-3">
             <a href={callLink} className="btn-brass"><Phone size={16} /> Call us</a>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-outline-light">
-              <MessageCircle size={16} /> WhatsApp
+              <WhatsAppIcon size={17} /> WhatsApp
             </a>
           </div>
         </Reveal>

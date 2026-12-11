@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Phone, MessageCircle, Mail, MapPin, Navigation, Plus, Minus, Send } from 'lucide-react'
+import { Phone, Mail, MapPin, Navigation, Plus, Minus } from 'lucide-react'
 import { shop, hours, faqs, serviceGroups, callLink, mailLink, whatsappLink, mapsLink, mapsEmbed, todayHours } from '../siteData'
 import PageHero from '../components/PageHero'
+import WhatsAppIcon from '../components/WhatsAppIcon'
 import Reveal from '../components/Reveal'
 import usePageTitle from '../usePageTitle'
 
@@ -56,7 +57,7 @@ function BookingForm() {
         <span className="text-sm font-semibold">Anything else? <span className="font-normal text-muted">(optional)</span></span>
         <textarea value={form.note} onChange={set('note')} rows={3} className={`${field} mt-2 resize-none`} placeholder="Style you want, number of people…" />
       </label>
-      <button type="submit" className="btn-dark w-full !py-4"><Send size={16} /> Send on WhatsApp</button>
+      <button type="submit" className="btn w-full !py-4 bg-[#25D366] text-white hover:bg-[#1EBE5A]"><WhatsAppIcon size={18} /> Send on WhatsApp</button>
     </form>
   )
 }
@@ -89,7 +90,7 @@ export default function Contact() {
 
   const methods = [
     { icon: Phone, label: 'Call us', value: shop.phoneDisplay, href: callLink },
-    { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with us', href: whatsappLink(), external: true },
+    { icon: WhatsAppIcon, label: 'WhatsApp', value: shop.phoneDisplay, href: whatsappLink(), external: true },
     { icon: Mail, label: 'Email', value: shop.email, href: mailLink },
     { icon: MapPin, label: 'Visit', value: shop.address, href: mapsLink, external: true },
   ]

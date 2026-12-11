@@ -1,6 +1,6 @@
-import { MessageCircle } from 'lucide-react'
 import { serviceGroups, whatsappLink, images } from '../siteData'
 import PageHero from '../components/PageHero'
+import WhatsAppIcon from '../components/WhatsAppIcon'
 import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
 import usePageTitle from '../usePageTitle'
@@ -35,7 +35,7 @@ export default function Services() {
                   rel="noopener noreferrer"
                   className="btn-dark mt-6 w-full"
                 >
-                  <MessageCircle size={16} /> Get prices on WhatsApp
+                  <WhatsAppIcon size={17} /> Get prices on WhatsApp
                 </a>
               </Reveal>
             </div>

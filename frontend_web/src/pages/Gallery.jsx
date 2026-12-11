@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { X, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { gallery, galleryCategories, whatsappLink } from '../siteData'
 import PageHero from '../components/PageHero'
+import WhatsAppIcon from '../components/WhatsAppIcon'
 import Reveal from '../components/Reveal'
 import CtaBand from '../components/CtaBand'
 import usePageTitle from '../usePageTitle'
@@ -42,7 +43,7 @@ function Lightbox({ items, index, onClose, onMove }) {
             rel="noopener noreferrer"
             className="btn-brass !py-2.5"
           >
-            <MessageCircle size={16} /> Book this style
+            <WhatsAppIcon size={17} /> Book on WhatsApp
           </a>
         </figcaption>
       </figure>
