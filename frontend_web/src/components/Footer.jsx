@@ -1,44 +1,62 @@
-import { Instagram, Facebook, Phone, Mail, MapPin } from 'lucide-react'
-import { shop, callLink } from '../siteData'
+import { Link } from 'react-router-dom'
+import { Instagram, Facebook } from 'lucide-react'
+import { shop, hours, callLink, mailLink, mapsLink } from '../siteData'
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white/60 pt-16 pb-8">
-      <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-3 gap-10">
-        <div>
-          <div className="flex items-center gap-2.5 mb-4">
-            <img src="/icon.png" alt="" className="w-10 h-10 object-contain" />
-            <span className="text-2xl font-bold text-white tracking-tight">Hair Ways<span className="text-gold">.</span></span>
+    <footer className="bg-ink text-paper/60 border-t border-paper/10">
+      <div className="container-x pt-20 pb-10">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <Link to="/" className="flex items-center gap-3">
+              <img src="/icon.png" alt="" className="h-11 w-11 object-contain" />
+              <span className="font-display text-3xl text-paper tracking-tight">Hair Ways</span>
+            </Link>
+            <p className="mt-5 max-w-xs leading-relaxed">
+              {shop.tagline} in {shop.address.split(',')[0]}. Stay sharp, stay confident.
+            </p>
+            <div className="mt-6 flex gap-3">
+              <a href={shop.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-paper/20 hover:bg-brass hover:border-brass hover:text-ink transition-colors">
+                <Instagram size={17} />
+              </a>
+              <a href={shop.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-paper/20 hover:bg-brass hover:border-brass hover:text-ink transition-colors">
+                <Facebook size={17} />
+              </a>
+            </div>
           </div>
-          <p className="max-w-xs text-sm">Stay sharp, stay confident. {shop.tagline}.</p>
-          <div className="flex gap-3 mt-6">
-            <a href={shop.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2.5 rounded-full border border-white/15 hover:bg-gold hover:border-gold hover:text-black transition-colors">
-              <Instagram size={18} />
-            </a>
-            <a href={shop.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2.5 rounded-full border border-white/15 hover:bg-gold hover:border-gold hover:text-black transition-colors">
-              <Facebook size={18} />
-            </a>
+
+          <div className="md:col-span-2">
+            <p className="eyebrow mb-5">Pages</p>
+            <ul className="space-y-3 text-sm">
+              <li><Link to="/about" className="hover:text-paper">About</Link></li>
+              <li><Link to="/services" className="hover:text-paper">Services</Link></li>
+              <li><Link to="/gallery" className="hover:text-paper">Gallery</Link></li>
+              <li><Link to="/contact" className="hover:text-paper">Contact</Link></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <p className="eyebrow mb-5">Visit</p>
+            <ul className="space-y-3 text-sm">
+              <li><a href={mapsLink} target="_blank" rel="noopener noreferrer" className="hover:text-paper">{shop.address}</a></li>
+              <li><a href={callLink} className="hover:text-paper">{shop.phoneDisplay}</a></li>
+              <li><a href={mailLink} className="hover:text-paper">{shop.email}</a></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <p className="eyebrow mb-5">Hours</p>
+            <ul className="space-y-2 text-sm">
+              <li className="flex justify-between gap-4"><span>Mon – Sat</span><span className="text-paper">{hours[0].time}</span></li>
+              <li className="flex justify-between gap-4"><span>Sunday</span><span className="text-paper">{hours[6].time}</span></li>
+            </ul>
           </div>
         </div>
 
-        <div className="text-sm space-y-2.5">
-          <p className="text-white font-semibold mb-3">Explore</p>
-          <a href="#about" className="block hover:text-gold">About</a>
-          <a href="#services" className="block hover:text-gold">Services</a>
-          <a href="#gallery" className="block hover:text-gold">Gallery</a>
-          <a href="#visit" className="block hover:text-gold">Hours & Location</a>
+        <div className="mt-16 pt-8 border-t border-paper/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-paper/40">
+          <p>© {new Date().getFullYear()} Hair Ways. All rights reserved.</p>
+          <p>Perambra · Calicut · Kerala</p>
         </div>
-
-        <div className="text-sm space-y-3">
-          <p className="text-white font-semibold mb-3">Contact</p>
-          <a href={callLink} className="flex items-center gap-2 hover:text-gold"><Phone size={14} /> {shop.phoneDisplay}</a>
-          <a href={`mailto:${shop.email}`} className="flex items-center gap-2 hover:text-gold"><Mail size={14} /> {shop.email}</a>
-          <p className="flex items-center gap-2"><MapPin size={14} /> {shop.address}</p>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-7xl px-6 mt-12 pt-6 border-t border-white/10 text-xs text-white/40">
-        © {new Date().getFullYear()} Hair Ways. All rights reserved.
       </div>
     </footer>
   )

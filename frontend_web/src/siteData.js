@@ -9,8 +9,6 @@ export const shop = {
   phone: '919876543210',
   phoneDisplay: '+91 98765 43210',
   email: 'hello@hairways.com',
-  hoursDays: 'Mon – Sat',
-  hoursTime: '9:00 AM – 8:00 PM',
   address: 'Perambra, Calicut, Kerala',
   // Search text used for the Google Maps embed and "Get directions" link
   mapQuery: 'Hair Ways Salon, Perambra, Kozhikode, Kerala',
@@ -22,7 +20,7 @@ export const whatsappLink = (text = 'Hi Hair Ways, I would like to book an appoi
   `https://wa.me/${shop.phone}?text=${encodeURIComponent(text)}`
 
 export const callLink = `tel:+${shop.phone}`
-
+export const mailLink = `mailto:${shop.email}`
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.mapQuery)}`
 export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(shop.mapQuery)}&output=embed`
 
@@ -36,41 +34,93 @@ export const hours = [
   { day: 'Sunday', time: 'Closed' },
 ]
 
-// icon: any name exported by lucide-react that is imported in Services.jsx
-export const services = [
-  { icon: 'Scissors', title: 'Haircuts & Fades', text: 'Classic cuts, skin fades, crops and modern styles, finished to suit your face shape.' },
-  { icon: 'Brush', title: 'Beard Trim & Styling', text: 'Sharp line-ups, shaping and conditioning to keep your beard clean and defined.' },
-  { icon: 'Flame', title: 'Hot Towel Shave', text: 'A traditional straight-razor shave with hot towels for a smooth, close finish.' },
-  { icon: 'Palette', title: 'Hair Colouring', text: 'Grey coverage, highlights and full colour using quality, skin-safe products.' },
-  { icon: 'Sparkles', title: 'Facials & Skin Care', text: 'Cleansing and refreshing facials made for men’s skin.' },
-  { icon: 'Droplets', title: 'Hair Spa & Treatments', text: 'Nourishing treatments for healthier hair and scalp.' },
+export const todayHours = () => {
+  const day = new Date().toLocaleDateString('en-US', { weekday: 'long' })
+  return hours.find((h) => h.day === day) ?? hours[0]
+}
+
+// Services, grouped by category. Shown in full on the Services page;
+// the first item of each category is featured on the Home page.
+export const serviceGroups = [
+  {
+    category: 'Hair',
+    items: [
+      { name: 'Haircut & Style', text: 'A consultation, precision cut and finish styled to suit your face shape and hair type.' },
+      { name: 'Skin & Taper Fades', text: 'Low, mid or high fades blended clean, paired with any style on top.' },
+      { name: 'Kids’ Haircut', text: 'Patient, friendly cuts for young clients.' },
+      { name: 'Hair Colouring', text: 'Grey coverage, highlights or full colour using quality, skin-safe products.' },
+    ],
+  },
+  {
+    category: 'Beard & Shave',
+    items: [
+      { name: 'Beard Trim & Shaping', text: 'Sharp line-ups, shaping and conditioning for a clean, defined beard.' },
+      { name: 'Hot Towel Shave', text: 'A traditional straight-razor shave with hot towels for a smooth, close finish.' },
+      { name: 'Beard Colouring', text: 'Natural-looking colour to even out or refresh your beard.' },
+    ],
+  },
+  {
+    category: 'Skin & Care',
+    items: [
+      { name: 'Facials', text: 'Cleansing and refreshing facials made for men’s skin.' },
+      { name: 'Hair Spa', text: 'Nourishing treatment for healthier hair and a relaxed scalp.' },
+      { name: 'Head Massage', text: 'A calm, stress-relieving massage to round off your visit.' },
+    ],
+  },
 ]
 
 export const features = [
-  { title: 'Skilled Professionals', text: 'Experienced barbers and stylists who know their craft.' },
-  { title: 'Premium Products', text: 'Quality, dermatologically tested grooming products only.' },
-  { title: 'Relaxing Ambience', text: 'Clean, comfortable chairs and a welcoming atmosphere.' },
-  { title: 'Personal Service', text: 'Every cut is tailored to your style and hair type.' },
+  { title: 'Skilled barbers', text: 'Experienced hands who take the time to get your cut right.' },
+  { title: 'Quality products', text: 'Dermatologically tested grooming products, nothing harsh.' },
+  { title: 'Clean & hygienic', text: 'Sanitised tools and fresh towels for every client.' },
+  { title: 'Made for you', text: 'Every cut starts with a chat about what you want.' },
 ]
 
-export const aboutImage = 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1200&auto=format&fit=crop'
+export const steps = [
+  { title: 'Book', text: 'Call or WhatsApp us with a day and time. Walk-ins welcome when a chair is free.' },
+  { title: 'Consult', text: 'Tell us what you like. We suggest what suits your face shape and hair.' },
+  { title: 'Cut', text: 'Sit back while your barber works with care and attention to detail.' },
+  { title: 'Finish', text: 'Styled, cleaned up and ready. We’ll show you how to keep it looking sharp.' },
+]
 
 // Photos live in public/styles/. Add or swap files there and list them here.
+export const galleryCategories = ['All', 'Fades', 'Classic', 'Textured']
+
 export const gallery = [
-  { src: '/styles/high_skin_fade_with_pompadour.jpg', name: 'Skin Fade Pompadour' },
-  { src: '/styles/textured_crop.jpg', name: 'Textured Crop' },
-  { src: '/styles/classic_pompadour.jpg', name: 'Classic Pompadour' },
-  { src: '/styles/short_afro.jpg', name: 'Short Afro Fade' },
-  { src: '/styles/quiff.jpg', name: 'Quiff' },
-  { src: '/styles/mid_fade_with_top_volume.jpg', name: 'Mid Fade' },
-  { src: '/styles/side_part.jpg', name: 'Side Part' },
-  { src: '/styles/faux_hawk.jpg', name: 'Faux Hawk' },
+  { src: '/styles/high_skin_fade_with_pompadour.jpg', name: 'Skin Fade Pompadour', category: 'Fades' },
+  { src: '/styles/textured_crop.jpg', name: 'Textured Crop', category: 'Textured' },
+  { src: '/styles/classic_pompadour.jpg', name: 'Classic Pompadour', category: 'Classic' },
+  { src: '/styles/short_afro.jpg', name: 'Short Afro Fade', category: 'Fades' },
+  { src: '/styles/quiff.jpg', name: 'Quiff', category: 'Textured' },
+  { src: '/styles/mid_fade_with_top_volume.jpg', name: 'Mid Fade', category: 'Fades' },
+  { src: '/styles/side_part.jpg', name: 'Side Part', category: 'Classic' },
+  { src: '/styles/faux_hawk.jpg', name: 'Faux Hawk', category: 'Fades' },
+  { src: '/styles/slicked_back.jpg', name: 'Slicked Back', category: 'Classic' },
+  { src: '/styles/messy_top.jpg', name: 'Messy Top', category: 'Textured' },
+  { src: '/styles/undercut.jpg', name: 'Undercut', category: 'Fades' },
+  { src: '/styles/short_back_and_sides.jpg', name: 'Short Back & Sides', category: 'Classic' },
+  { src: '/styles/spiky_top.jpg', name: 'Spiky Top', category: 'Textured' },
+  { src: '/styles/crew_cut.jpg', name: 'Crew Cut', category: 'Classic' },
+  { src: '/styles/fringe.jpg', name: 'Fringe', category: 'Textured' },
+  { src: '/styles/buzz_cut.jpg', name: 'Buzz Cut', category: 'Classic' },
+  { src: '/styles/medium_length_swept_back.jpg', name: 'Swept Back', category: 'Textured' },
+  { src: '/styles/side_parted_medium_hair.jpg', name: 'Side-Parted Medium', category: 'Classic' },
+  { src: '/styles/fringe_bangs.jpg', name: 'Fringe Bangs', category: 'Textured' },
 ]
 
+const unsplash = (id, w = 1400) => `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`
+
+export const images = {
+  interior: unsplash('photo-1585747860715-2ba37e788b70'),
+  fade: unsplash('photo-1599351431202-1e0f0137899a'),
+  cutting: unsplash('photo-1622286342621-4bd786c2447c'),
+  tools: unsplash('photo-1621605815971-fbc98d665033'),
+}
+
 export const faqs = [
-  { q: 'How do I book an appointment?', a: 'Call us or send a WhatsApp message with your preferred day and time, and we will confirm your slot. Walk-ins are welcome when a chair is free.' },
+  { q: 'How do I book an appointment?', a: 'Call us, send a WhatsApp message, or use the booking form above. We’ll confirm your slot. Walk-ins are welcome when a chair is free.' },
   { q: 'What are your opening hours?', a: 'We are open Monday to Saturday, 9:00 AM to 8:00 PM. We are closed on Sundays.' },
-  { q: 'What services do you offer?', a: 'Haircuts, fades, beard trims and styling, hot towel shaves, hair colouring, facials and hair spa treatments.' },
+  { q: 'How much does a haircut cost?', a: 'Prices depend on the service and your hair length. Message us on WhatsApp and we’ll share our current price list.' },
   { q: 'Which payment methods do you accept?', a: 'Cash, UPI (Google Pay, PhonePe, Paytm) and cards.' },
   { q: 'Are the products you use safe?', a: 'Yes. We use only quality, dermatologically tested grooming products.' },
 ]

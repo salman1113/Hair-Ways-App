@@ -1,39 +1,95 @@
 @import "tailwindcss";
 
 @theme {
-  --color-gold: #C19D6C;
-  --color-gold-dark: #a38355;
-  --color-ink: #0A0A0A;
-  --color-cream: #f8f5f2;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+  --color-paper: #F4EFE7;
+  --color-paper-2: #EAE2D5;
+  --color-ink: #17140F;
+  --color-ink-2: #2A251E;
+  --color-muted: #6E665B;
+  --color-line: #D9D0C1;
+  --color-brass: #A8834A;
+  --color-brass-light: #C9A66B;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
 }
 
 body {
-  @apply bg-white text-[#1A1A1A] font-sans antialiased overflow-x-hidden;
+  @apply bg-paper text-ink font-sans antialiased overflow-x-hidden;
 }
 
 ::selection {
-  @apply bg-gold text-white;
+  @apply bg-brass text-paper;
 }
 
-/* Fade-up on scroll (toggled by useReveal) */
+/* ── Reusable pieces ───────────────────────────── */
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-brass;
+}
+
+@utility display {
+  @apply font-display font-light tracking-[-0.02em] leading-[1.02];
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-colors duration-300;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-paper hover:bg-brass;
+}
+@utility btn-brass {
+  @apply btn bg-brass text-paper hover:bg-brass-light hover:text-ink;
+}
+@utility btn-outline {
+  @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper;
+}
+@utility btn-outline-light {
+  @apply btn border border-paper/30 text-paper hover:border-paper hover:bg-paper hover:text-ink;
+}
+
+@utility link-arrow {
+  @apply inline-flex items-center gap-2 text-sm font-semibold border-b border-ink/30 pb-1 hover:border-brass hover:text-brass transition-colors;
+}
+
+/* Fade-up on scroll (see Reveal.jsx) */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
+/* Scrolling service ticker */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+
+/* Subtle paper grain */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(23, 20, 15, 0.08) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee { animation: none; }
 }

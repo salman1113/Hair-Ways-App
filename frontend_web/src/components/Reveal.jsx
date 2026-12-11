@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-// Adds `is-visible` to the element once it scrolls into view.
-export default function useReveal() {
+// Fades its children up when they scroll into view.
+export default function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
@@ -13,10 +13,14 @@ export default function useReveal() {
           io.disconnect()
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
   }, [])
-  return ref
+  return (
+    <Tag ref={ref} className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined} {...rest}>
+      {children}
+    </Tag>
+  )
 }
