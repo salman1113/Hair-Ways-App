@@ -6,8 +6,8 @@ export const shop = {
   name: 'Hair Ways',
   tagline: 'Classic cuts & modern grooming',
   // Phone in international format, digits only (used for call + WhatsApp links)
-  phone: '919846752402',
-  phoneDisplay: '+91 98467 52402',
+  phone: '919846452402',
+  phoneDisplay: '+91 98464 52402',
   email: 'hello@hairways.com',
   // Short place name used in headings and text
   area: 'Nadapuram',
