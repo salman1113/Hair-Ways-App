@@ -67,7 +67,7 @@ function BookingForm() {
       </div>
       <label className="block">
         <span className="text-sm font-semibold">Your name</span>
-        <input required value={form.name} onChange={set('name')} className={`${field} mt-2`} placeholder="e.g. Arjun" autoComplete="name" />
+        <input required maxLength={60} value={form.name} onChange={set('name')} className={`${field} mt-2`} placeholder="e.g. Arjun" autoComplete="name" />
       </label>
       <label className="block">
         <span className="text-sm font-semibold">Service</span>
@@ -110,7 +110,7 @@ function BookingForm() {
       </p>
       <label className="block">
         <span className="text-sm font-semibold">Anything else? <span className="font-normal text-muted">(optional)</span></span>
-        <textarea value={form.note} onChange={set('note')} rows={3} className={`${field} mt-2 resize-none`} placeholder="Style you want, number of people…" />
+        <textarea maxLength={300} value={form.note} onChange={set('note')} rows={3} className={`${field} mt-2 resize-none`} placeholder="Style you want, number of people…" />
       </label>
       <button type="submit" className="btn w-full !py-4 bg-[#25D366] text-white hover:bg-[#1EBE5A]"><WhatsAppIcon size={18} /> Send on WhatsApp</button>
     </form>

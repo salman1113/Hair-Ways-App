@@ -1,0 +1,28 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local databases and backups
+*.sqlite3
+*.sql
+*.bak
+
+# Dependencies and build output
+node_modules/
+dist/
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Leftovers of the old backend on local machines
+/backend_core/
+/ai_engine/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
